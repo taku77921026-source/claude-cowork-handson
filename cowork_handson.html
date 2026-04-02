@@ -869,19 +869,19 @@
     <!-- チェックリスト -->
     <div class="checklist">
       <div class="checklist-title">✅ 確認チェック</div>
-      <label class="check-item" onclick="toggleCheck(this, 20)">
+      <label class="check-item" onclick="toggleCheck(this, 20, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">ClaudeとCoworkが何かを理解した</span>
         <span class="check-xp">+20 XP</span>
       </label>
-      <label class="check-item" onclick="toggleCheck(this, 20)">
+      <label class="check-item" onclick="toggleCheck(this, 20, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">チャットAIとエージェントの違いがわかった</span>
         <span class="check-xp">+20 XP</span>
       </label>
-      <label class="check-item" onclick="toggleCheck(this, 10)">
+      <label class="check-item" onclick="toggleCheck(this, 10, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">今日のゴールを確認した</span>
@@ -1011,25 +1011,25 @@
     <!-- チェックリスト -->
     <div class="checklist">
       <div class="checklist-title">✅ インストールチェック</div>
-      <label class="check-item" onclick="toggleCheck(this, 30)">
+      <label class="check-item" onclick="toggleCheck(this, 30, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">アプリをインストールした</span>
         <span class="check-xp">+30 XP</span>
       </label>
-      <label class="check-item" onclick="toggleCheck(this, 20)">
+      <label class="check-item" onclick="toggleCheck(this, 20, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">ログインできた</span>
         <span class="check-xp">+20 XP</span>
       </label>
-      <label class="check-item" onclick="toggleCheck(this, 30)">
+      <label class="check-item" onclick="toggleCheck(this, 30, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">Coworkをオンにした</span>
         <span class="check-xp">+30 XP</span>
       </label>
-      <label class="check-item" onclick="toggleCheck(this, 20)">
+      <label class="check-item" onclick="toggleCheck(this, 20, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">フォルダを選択した</span>
@@ -1185,19 +1185,19 @@
     <!-- チェックリスト -->
     <div class="checklist">
       <div class="checklist-title">✅ 体験チェック</div>
-      <label class="check-item" onclick="toggleCheck(this, 40)">
+      <label class="check-item" onclick="toggleCheck(this, 40, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">ミッション①（フォルダ整理）を試した</span>
         <span class="check-xp">+40 XP</span>
       </label>
-      <label class="check-item" onclick="toggleCheck(this, 40)">
+      <label class="check-item" onclick="toggleCheck(this, 40, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">ミッション②（テキスト要約）を試した</span>
         <span class="check-xp">+40 XP</span>
       </label>
-      <label class="check-item" onclick="toggleCheck(this, 30)">
+      <label class="check-item" onclick="toggleCheck(this, 30, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">自分なりの指示を出してみた</span>
@@ -1322,13 +1322,13 @@
     <!-- チェックリスト -->
     <div class="checklist">
       <div class="checklist-title">✅ 最終チェック</div>
-      <label class="check-item" onclick="toggleCheck(this, 20)">
+      <label class="check-item" onclick="toggleCheck(this, 20, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">今日学んだことを振り返った</span>
         <span class="check-xp">+20 XP</span>
       </label>
-      <label class="check-item" onclick="toggleCheck(this, 20)">
+      <label class="check-item" onclick="toggleCheck(this, 20, event)">
         <input type="checkbox">
         <div class="check-box"></div>
         <span class="check-label">次に試したいことが浮かんだ</span>
@@ -1385,7 +1385,9 @@
   ];
 
   // ===== TOGGLE CHECK =====
-  function toggleCheck(label, xp) {
+  function toggleCheck(label, xp, event) {
+    // Prevent double-firing from label+checkbox interaction
+    if (event) event.preventDefault();
     const checkbox = label.querySelector('input[type="checkbox"]');
     const isChecking = !checkbox.checked;
     checkbox.checked = isChecking;
